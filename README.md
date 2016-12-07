@@ -9,3 +9,17 @@
 | [Producer](https://github.com/hpi-epic/pricewars-producer) | master  	|  [vm-mpws2016hp1-03eaalab.hpi.uni-potsdam.de](http://vm-mpws2016hp1-03.eaalab.hpi.uni-potsdam.de) | [ ![Codeship Status for hpi-epic/pricewars-producer](https://app.codeship.com/projects/[REDACTED-gcp_project]/status?branch=master)](https://app.codeship.com/projects/[REDACTED-gcp_project]) | Stable |
 | [Marketplace](https://github.com/hpi-epic/pricewars-marketplace) | master  	|  [vm-mpws2016hp1-04.eaalab.hpi.uni-potsdam.de/marketplace](http://vm-mpws2016hp1-04.eaalab.hpi.uni-potsdam.de/marketplace/offers) 	| [ ![Codeship Status for hpi-epic/pricewars-marketplace](https://app.codeship.com/projects/[REDACTED-gcp_project]/status?branch=master)](https://app.codeship.com/projects/[REDACTED-gcp_project]) | Stable |
 | [Merchant](https://github.com/hpi-epic/pricewars-merchant) | master  	|  [vm-mpws2016hp1-06.eaalab.hpi.uni-potsdam.de/](http://vm-mpws2016hp1-06.eaalab.hpi.uni-potsdam.de/) 	| [ ![Codeship Status for hpi-epic/pricewars-merchant](https://app.codeship.com/projects/[REDACTED-gcp_project]/status?branch=master)](https://app.codeship.com/projects/[REDACTED-gcp_project]) | Stable |
+
+## setup
+
+First, install all dependencies
+
+```
+pip3 install -r requirements.txt
+```
+
+then, run application with
+
+```
+python3 MerchantApp.py
+```
