@@ -5,18 +5,12 @@ sys.path.append('../')
 from merchant_sdk import MerchantBaseLogic, MerchantServer
 from merchant_sdk.api import PricewarsRequester, MarketplaceApi, ProducerApi
 from merchant_sdk.models import Offer
-import merchant_sdk.strategies
 
 '''
     Template for Ruby deployment to insert defined tokens
 '''
 merchant_token = "{{API_TOKEN}}"
 #merchant_token = 't3LvIwV9wN3pWMBdvysjtoR3zWEV1JLtMgpedLnaiqQFEbs9alsUaLXarl6s5RmQ'
-
-def build_sample_fix_price_by_product_uid():
-    prices = {}
-
-    return prices
 
 settings = {
     'merchant_id': MerchantBaseLogic.calculate_id(merchant_token),
@@ -32,7 +26,6 @@ settings = {
     'shipping': 5,
     'primeShipping': 1,
     'debug': True,
-    'tick': 100.0,
     'max_req_per_sec': 10,
     'pricing_strategy': 'be_cheapest',
     'underprice': 0.01,
@@ -48,6 +41,11 @@ def get_from_list_by_key(dict_list, key, value):
 
 
 class MerchantSampleLogic(MerchantBaseLogic):
+    '''
+        TODO:
+            - handle basic settings in SdK
+            - handle GET / UPDATE of settings in SdK
+    '''
     def __init__(self):
         MerchantBaseLogic.__init__(self)
         global settings
@@ -154,16 +152,16 @@ class MerchantSampleLogic(MerchantBaseLogic):
                 self.adjust_prices(offer=offer, product=product, lowest_competitor_price=min(competitor_offers))
 
         # returns sleep value; higher tick is proportional to higher sleep value
-        return settings['tick']/settings['max_req_per_sec']
+        return settings['max_req_per_sec']
         #return random.uniform(self.settings['intervalMin'],self.settings['intervalMax'])
 
-    def adjust_prices_by_strategy(self, offer, product, offers):
-        if not offer or not product:
-            return
-        # calling pricing strategy dynamic based on settings
-        strategy = getattr(merchant_sdk.strategies, settings['pricing_strategy'])
-        offer.price = strategy(offers, product.uid, settings, product.price)
-        self.marketplace_api.update_offer(offer)
+    # def adjust_prices_by_strategy(self, offer, product, offers):
+    #     if not offer or not product:
+    #         return
+    #     # calling pricing strategy dynamic based on settings
+    #     strategy = getattr(merchant_sdk.strategies, settings['pricing_strategy'])
+    #     offer.price = strategy(offers, product.uid, settings, product.price)
+    #     self.marketplace_api.update_offer(offer)
 
     def adjust_prices(self, offer=None, product=None, lowest_competitor_price=0):
         if not offer or not product:
