@@ -10,8 +10,8 @@ import merchant_sdk.strategies
 '''
     Template for Ruby deployment to insert defined tokens
 '''
-#merchant_token = "{{API_TOKEN}}"
-merchant_token = 'Mz7J8Y8lKOFZ0fWH4MBMpG8BFCnJQXymX66feERzcgZcL6uQR6mHMuSb7GuXntKL'
+merchant_token = "{{API_TOKEN}}"
+#merchant_token = 'Mz7J8Y8lKOFZ0fWH4MBMpG8BFCnJQXymX66feERzcgZcL6uQR6mHMuSb7GuXntKL'
 
 settings = {
     'merchant_id': MerchantBaseLogic.calculate_id(merchant_token),
@@ -20,11 +20,11 @@ settings = {
     'producerEndpoint': 'http://vm-mpws2016hp1-03.eaalab.hpi.uni-potsdam.de',
     'intervalMin': 1.0,
     'intervalMax': 1.0,
-    'initialProducts': 5,
+    'initialProducts': 25,
     'shipping': 5,
     'primeShipping': 1,
     'maxReqPerSec': 10,
-    'outstandingProductsToBuy': 0,
+    'outstandingProductsToBuy': 1,
     'underprice': 0.01
     }
 
@@ -123,7 +123,7 @@ class MerchantSampleLogic(MerchantBaseLogic):
             offer = self.offers[product.uid]
             offer.price = self.calculate_prices(offers, product.uid, product.price)
             self.marketplace_api.update_offer(offer)
-        return settings['maxReqPerSec']
+        return settings['maxReqPerSec']/10
 
     def calculate_prices(self, marketplace_offers, product_uid, purchase_price):
         competitive_offers = []
